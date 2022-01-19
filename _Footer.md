@@ -1,1 +1,1 @@
-_Wiki pages are maintained by M. De Graef; they are part of the EMsoft package and fall under the same copyright (BSD2)._
+_Wiki pages are maintained by M. De Graef; they are part of the EMsoftOO package and fall under the same copyright (BSD2)._
