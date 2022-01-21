@@ -1,3 +1,5 @@
+###Last Update: 1/21/22
+
 ## EBSD Master Pattern Simulations
 The master pattern simulation is typically the most time consuming part of an EBSD pattern simulation sequence, but this has to be carried out only once for a given crystal structure, microscope voltage and sample tilt angle; the master file can be reused often, regardless of the detector parameters.
 
@@ -32,56 +34,37 @@ This will generate two new files in your folder: *EMEBSDmaster.template* and *Be
 The second template file, *EMEBSDmaster.template*, contains the following parameters:
 
 ```fortran
- &EBSDmastervars
+&EBSDmastervars
 ! smallest d-spacing to take into account [nm]
  dmin = 0.05,
 ! number of pixels along x-direction of the square master pattern  (2*npx+1 = total number)
-!   in Legendre mode (see below), this number will be the maximum 
-!   band width for the spherical harmonic transform
  npx = 500,
-! number of OpenMP threads
+! number of OpenMP threads (0 to use the maximum available)
  nthreads = 1,
-! name of the energy statistics file produced by EMMCOpenCL program; 
-! relative to EMdatapathname; this file will also contain the
-! output data of the master program
+! name of the energy statistics file produced by EMMCOpenCL program; relative to EMdatapathname;
+! this file will also contain the output data of the master program
  energyfile = 'MCoutput.h5',
-! do you wish to receive a notification (Email or Slack) when 
-! the program completes ?
+! BetheParameters file name
+ BetheParametersFile = 'BetheParameters.nml',
+! use kinematical approximation ?
+ kinematical = .FALSE., 
+! do you wish to receive a notification (Email or Slack) when the program completes ?
  Notify = 'Off', 
-! lattitudinal grid type:  'Lambert' or 'Legendre'
-!   'Lambert' will produce a standard master pattern file that 
-!             can be used for dictionary indexing etc...
-!   'Legendre' will produce a much smaller binary SHT-master 
-!              pattern file that can only be used for spherical
-!              indexing; this file does not contain any MC data
- latgridtype = 'Lambert', 
-! ========================================================
-! =============== if latgridtype = 'Lambert' =============
-! name of EMMCOpenCL output file to be used to copy the MC data
-! from for this master pattern run; This can be used to perform 
-! multiple master pattern runs starting from the same MC data set 
-! without having to rerun the MC computation.  Leave this variable 
-! set to 'undefined' if not needed.
+! name of EMMCOpenCL output file to be used to copy the MC data from for this master pattern run;
+! This can be used to perform multiple master pattern runs starting from the same MC data set without
+! having to rerun the MC computation.  Leave this variable set to 'undefined' if not needed.
  copyfromenergyfile = 'undefined',
 ! if copyfromenergyfile is not 'undefined', then:
-!   - for EMsoft developers who have the EMsoft_SDK installed, 
-!     the following parameter will be ignored;
-!   - all other users will need to provide the full path to 
-!     the h5copy program here
+!   - for EMsoft developers who have the EMsoft_SDK installed, the following parameter will be ignored;
+!   - all other users will need to provide the full path to the h5copy program here
  h5copypath = 'undefined',
-! restart computation ?
+ ! restart computation ?
  restart = .FALSE.,
-! create output file with uniform master patterns set to 1.0 
-! (used to study background only)
+! create output file with uniform master patterns set to 1.0 (used to study background only)
  uniform = .FALSE.,
-! ========================================================
-! =============== if latgridtype = 'Legendre' =============
-! name of the SHTmaster pattern file (Legendre latgridtype only)
-! we suggest that these files be given names of the following type:
-!
-!  material-info-##kV.sht
-!
- SHTfile = 'undefined',
+! ===============================
+! for the EMEBSDdepthmaster program only, set the following parameter
+! useEnergyWeighting = .FALSE.,
  /
 ```
 The most important parameter is *dmin*, which sets the smallest d-spacing to be taken into account in the computation. This parameter has a strong influence on the duration of the calculation; the smaller *dmin*, the more beams will be considered, and the computation time scales with the cube of the number of beams as well as with the size of the unit cell and the value of *npx* (the number of pixels along the side of the master pattern will be 2\*npx+1).  The *energyfile* parameter is the name of the file that contains the Monte Carlo output data; the master pattern data will be written to the same file into a different data group. This program uses parallel threads via OpenMP, so you can set the desired number of threads with the *nthreads* parameter. Since this can be a lengthy computation, you have the option to restart the program after it was interrupted; this program computes the master pattern for each energy bin, so you can interrupt the program after a given energy bin has been completed, and then restart it with *restart=.TRUE.* to continue the run at the correct energy bin.  Finally, the *Notify* parameter can be set to *Email* or *Slack*; in the former case you will receive an email message when the program completes, in the latter case a notification will be pushed to your Slack channel.  See the configuration help pages for details on how to set this up.
@@ -95,9 +78,12 @@ EMEBSDmaster filename.nml
 ```
 The program begins with the highest energy level; the time it takes to complete this level multiplied by the number of energy bins will be a lower bound to the total computation time.
 
-You can use the **EMsoftWorkbench** program to display the master pattern in either the internal square Lambert projection format or as a stereographic projection.
+You can use the **EMsoftWorkbench** program (from EMsoft 5.0) to display the master pattern in either the internal square Lambert projection format or as a stereographic projection.
 
 ### Generating SHT master patterns for Spherical Indexing
+
+**This option is not yet available in EMsoftOO**
+
 The spherical indexing program can use the standard master pattern file, but also a second type of file that contains the spherical harmonic transform of the energy-weighted master pattern; this is a much smaller output file that can be considered to be a compressed version of the original master pattern, using a band width of 384.  The spherical indexing wizard program (*EBSDwizard*) scans for this type of file (with extension .sht).
 
 To compute the SHT master pattern, simply set the *latgridtype* parameter to *Legendre* and fill in the output filename in the *SHTfile* variable.  Run the program in the same way as the standard master pattern run described above.  Note that, at the moment, the .sht files can not be used by any of the other *EMsoft* programs; they are only used by the programs on the EMSphInx site.
