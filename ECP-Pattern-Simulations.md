@@ -1,3 +1,5 @@
+### Last Update: 1/25/2022
+
 ### ECP Pattern Simulations
 Once you have a complete ECP master pattern simulation, the next step is to set up your detector parameters and grain orientations to compute actual patterns. For this help page, we will assume that you already know the relevant parameters, and you simply want to compute the patterns. 
 
@@ -51,6 +53,8 @@ This generates a namelist template file which you need to rename to something li
 !==============================================================
 ! the nml parameters below are only used in case of two layered structure;
 ! ignore them all for normal ECP calculation
+! this is an experimental part of the code and is not guaranteed 
+! to work properly...
 !==============================================================
 ! foil normal of film
  fn_f = 0,0,1,
@@ -76,7 +80,7 @@ This generates a namelist template file which you need to rename to something li
  subsfile = 'undefined'
  /
 ```
-For most of the parameters above, the one-liner explaining things should be sufficient.  This program is scheduled to be updated with additional options in the next version of *EMsoft*.  The *outputformat* parameter should always be set to *bin* to generate an HDF5 output file.
+For most of the parameters above, the one-liner explaining things should be sufficient.  This program is scheduled to be updated with additional options in the next version of *EMsoft*.  The *outputformat* parameter should always be set to *bin* to generate an HDF5 output file. The *gui* option is used to generate an input file that is read by an IDL display routine; this requires an IDL license.
 
 Example ECPs for Ni using some random orientations are shown below:
 
