@@ -1,3 +1,5 @@
+## Last Update: 1/25/2022
+
 # EBSD Reflector Ranking
 
 When using the standard Hough-based indexing algorithms provided by EBSD vendors, a list of possible reflectors must be selected. Often this list is suggested by the vendor, based on either x-ray kinematical structure factors, or on electron scattering factors (but still kinematical). For simple crystal structures, the kinematical ranking is usually similar to a ranking derived from dynamical scattering computations (see below), but for more complex structures the kinematical model can produce misleading results.
@@ -14,14 +16,14 @@ where
 
 is the normalized master pattern intensity on the Kikuchi sphere, with *m* the average intensity and *sigma* the standard deviation.  The integration is carried out over a band of width *2theta_B* with *theta_B* the Bragg angle.  The quaternion *q_hkl* rotates the *(hkl)* Kikuchi band to the equatorial plane so that the integration can be carried out.  This results in a list of dynamical integrated Kikuchi band intensities, which we refer to as beta parameters.  A simple ranking of the beta parameters then results in a dynamical reflector ranking. 
 
-For a complete description of the algorithm as well as a series of example rankings for nickel, silicon, rutile, and forsterite, we refer to the following paper:  S.I. Wright, S. Singh, and M. De Graef. "Reflector Selection for the Indexing of Electron Back-Scatter Diffraction Patterns". Microscopy and Microanalysis (2018, under review).
+For a complete description of the algorithm as well as a series of example rankings for nickel, silicon, rutile, and forsterite, we refer to the following paper:  [S.I. Wright, S. Singh, and M. De Graef. "Reflector Selection for the Indexing of Electron Back-Scatter Diffraction Patterns". Microscopy and Microanalysis  **25**:675-681 (2019)](https://doi.org/10.1017/S1431927619000333).
 
-## The EMEBSDreflectors program
+## The EMreflectors program
 
-The *EMEBSDreflectors* program uses a short name list as input:
+The *EMreflectors* program uses a short name list as input:
 
 ```fortran
- &EBSDreflectors
+ &reflectors
 ! smallest d-spacing to take into account [nm]
  dmin = 0.05,
 ! name of master pattern file; relative to EMdatapathname
