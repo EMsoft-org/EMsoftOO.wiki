@@ -5,15 +5,15 @@
 <details><summary>SEM Modalities</summary>
     &nbsp; &nbsp; - [[Monte Carlo Simulations]]<br>
     &nbsp; &nbsp; - [[EBSD Master Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[TKD Master Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[ECP Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[Overlap Master Patterns]]<br>
     &nbsp; &nbsp; - [[EBSD Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[TKD Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[EBSD Dictionary Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Spherical Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
-    &nbsp; &nbsp; - [[ECP Master Pattern Simulations]]<br>
-    &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
-    &nbsp; &nbsp; - [[TKD Master Pattern Simulations]]<br>
-    &nbsp; &nbsp; - [[TKD Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>
 </details>
 <details><summary>TEM Modalities</summary>

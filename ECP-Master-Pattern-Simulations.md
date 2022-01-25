@@ -1,3 +1,5 @@
+### Last Update: 1/25/2022
+
 ### ECP Master Pattern Simulations
 The master pattern simulation for the ECP modality proceeds generally along the same lines as for an EBSD pattern, but the computation is faster since only one single energy bin must be considered for the BSE1 electrons.  To set up the program parameters, execute the following command:
 
@@ -19,6 +21,10 @@ This will create the *BetheParameters.template* file and the *EMECPmaster.templa
 ! name of the energy statistics file produced by EMMCOpenCL program; relative to EMdatapathname
 ! this file will also contain the output of the master program
  energyfile = 'undefined',
+! set combinesites to .TRUE. if you want the program to add all atomic site contributions 
+! together in the master pattern; this will make the output file smaller, especially for 
+! crystal structures with lots of atoms in the asymmetric unit.
+ combinesites = .FALSE.,
 ! set to 'On' if you want Slack or Email notification at the end of program run
  Notify = 'Off',
 ! number of threads to run the master pattern
