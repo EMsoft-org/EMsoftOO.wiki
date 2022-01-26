@@ -6,4 +6,4 @@ Spherical Indexing, or *SphInx* for short, is a new technique for diffraction pa
 
 The complete algorithm description for spherical indexing can be found in [W.C. Lenthe, S. Singh, and M. De Graef. "A Spherical Harmonic Transform Approach to the Indexing of Electron Back-Scattered Diffraction Patterns". Ultramicroscopy 207, 112841 (2019)](http://doi.org/10.1016/j.ultramic.2019.112841).
 
-The indexing programs are *not* part of EMsoft; instead, they are available  in 0.9 beta form from aseparate [repository](https://github.com/EMsoft-org/EMSphInx) and they are GPL licensed (as opposed to EMsoft which has a BSD3 license).  
+The spherical indexing programs are *not* part of EMsoftOO; instead, they are available  in 0.9 beta form from a separate [repository](https://github.com/EMsoft-org/EMSphInx) and they are GPL licensed (as opposed to EMsoftOO which has a BSD2 license).  
