@@ -1,5 +1,7 @@
+### Last Update: 1/26/2022
+
 ## HH4: Two-Beam Dislocation Image Simulations
-The program *EMhh4* is a modern fortran-2003 implementation of the original Head&Humble hh.f program written in the 1970s.  The original program was capable of running in 8k of memory (!!!) and used a number of geometrical restrictions to achieve this: only straight inclined dislocations are possible, up to four parallel dislocations of equal length, with up to three stacking faults in between them.  Fortran-77 was (and remains) infamous for allowing what amounts to spaghetti code, i.e., numerous goto statements, common blocks (global memory), computed if and goto statements, etc. This modern version does away with all these deprecated programming constructs while keeping the original variable names and program layout.  The code uses a name list file as input, and produces an HDF5 output file along with (optionally) tiff or bmp images.  The computational speed of the original program is maintained (we ran the new and old codes side by side, and the difference in execution speed is minimal).  The program takes a lot of input parameters, and it is important for the user to also understand the geometrical limitations; both are described below.
+The program *EMhh4* is a modern object oriented fortran-2018 implementation of the original Head&Humble hh.f program written in the 1970s.  The original program was capable of running in 8k of memory (!!!) and used a number of geometrical restrictions to achieve this: only straight inclined dislocations are possible, up to four parallel dislocations of equal length, with up to three stacking faults in between them.  Fortran-77 was (and remains) infamous for allowing what amounts to spaghetti code, i.e., numerous goto statements, common blocks (global memory), computed if and goto statements, etc. This modern version does away with all these deprecated programming constructs while keeping the original variable names and program layout.  The code uses a name list file as input, and produces an HDF5 output file along with (optionally) tiff or bmp images.  The computational speed of the original program is maintained (we ran the new and old codes side by side, and the difference in execution speed is minimal).  The program takes a lot of input parameters, and it is important for the user to also understand the geometrical limitations; both are described below.
 
 
 ### Geometry
@@ -120,7 +122,7 @@ The material property block currently contains only the elastic moduli (in arbit
 
 Finally, the user can request that the program write a HHdiagnostics.txt file by setting *LTEST* to 1; this is mostly used for debugging purposes.  This concludes the list of program parameters.
 
-It should be noted that the original hh4.f source code used for this program was taken from a version written by the group of Prof. Skalicky at the University of Vienna in the early 1980s.  This version also included piezoelectric contributions to the dislocation cores.  In its present version, the *EMhh4* program does not include piezoelectric effects; in a future *EMsoft* release, we may make those options available as well.
+It should be noted that the original hh4.f source code used for this program was taken from a version written by the group of Prof. Skalicky at the University of Vienna in the early 1980s.  This version also included piezoelectric contributions to the dislocation cores.  In its present version, the *EMhh4* program does not include piezoelectric effects; in a future *EMsoftOO* release, we may make those options available as well.
 
 ### Example image simulation
 Consider two basic examples: a perfect [110]/2 dislocation in fcc Al, and a pair of <211>/6 partials with a stacking fault in between them in fcc Ni.
@@ -219,7 +221,7 @@ The second example has the following input file:
  LTEST = 0,
  /
 ```
-The resulst of this simulation are shown below for the five diffraction conditions, bright field images on the left, dark field on the right for w = -0.5, -0.25, 0.0, 0.25 and 0.5 from top to bottom.
+The results of this simulation are shown below for the five diffraction conditions, bright field images on the left, dark field on the right for w = -0.5, -0.25, 0.0, 0.25 and 0.5 from top to bottom.
 
 ![BF/DF pairs for stacking fault in Cu](images/Cu001.jpeg)
 ![BF/DF pairs for stacking fault in Cu](images/Cu002.jpeg)
