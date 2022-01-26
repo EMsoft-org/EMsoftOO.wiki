@@ -11,7 +11,7 @@
     &nbsp; &nbsp; - [[EBSD Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[TKD Pattern Simulations]]<br>
-    &nbsp; &nbsp; - [[EBSD Dictionary Indexing]]<br>
+    &nbsp; &nbsp; - [[Dictionary Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Spherical Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
     &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>
