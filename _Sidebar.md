@@ -14,6 +14,7 @@
     &nbsp; &nbsp; - [[Dictionary Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Spherical Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
+    &nbsp; &nbsp; - [[Ion-induced Secondary Electron Master Pattern]]<br>
     &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>
 </details>
 <details><summary>TEM Modalities</summary>
