@@ -108,3 +108,10 @@ All but the T-matrix approach return the correct answer.  When the point group i
  eq. deg.   3.2274362963993348     
 ```
 Both quaternion averages return essentially the identity orientation, whereas the directional statistics algorithms produce the correct results for both VMF and WAT.  Note that it is possible that the routines return one of the symmetrically equivalent orientations; this is often due to rounding issues when determining which point lies inside the FZ, when the average lies close to or on the FZ boundary.
+
+The value of the concentration parameter, kappa, can be converted into an equivalent angle; this is related to the FWHM of the VMF/WAT distributions.
+
+The Rodrigues space figures below illustrate what happens in this example; on the left, the cubic FZ is shown along with an ellipsoid (nearly a sphere) depicting the set of orientations at 7° misorientation from the rotation 45°@[100]. On the right, cubic symmetry is applied to the orientations, so that half of the ellipsoid moves towards the opposite side of the FZ.  The quaternion averaging routines do not take symmetry into account, so the average between the two semi-ellipsoids ends up in the middle of the FZ at the identity rotation. For the VMF/WAT algorithms, cubic symmetry is applied on the quaternion hemisphere before the mean orientation is determined, so the result does not suffer from the presence of the FZ boundaries.
+
+ ![orientation dataset without (left) and with (right) symmetry applied](images/rodrigues_images.jpeg)
+
