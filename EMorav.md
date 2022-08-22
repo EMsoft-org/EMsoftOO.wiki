@@ -48,7 +48,7 @@ The program is then executed by calling it from the command line with the name l
 
 ### Example
 
-Let's consider a simple example: a uniformly sampled set of orientations that all have a misorientation of 7° with respect to the rotation 45°@[100] [corresponding to (0.9238795,-0.3826834,0,0) in quaternion form; note that the minus sign can also be a plus sign since the two are equivalent orientations].  One can use misorientation sampling mode of the *EMsampleRFZ* program to generate this orientation set; see the manual page for this program for details. For a value of N=15, the program generates a data set of 29,791 orientations in quaternion format. 
+Let's consider a simple example: a uniformly sampled set of orientations that all have a maximum misorientation of 7° with respect to the rotation 45°@[100] [corresponding to (0.9238795,-0.3826834,0,0) in quaternion form; note that the minus sign can also be a plus sign since the two are equivalent orientations].  One can use misorientation sampling mode of the *EMsampleRFZ* program to generate this orientation set; see the manual page for this program for details. For a value of N=15, the program generates a data set of 29,791 orientations in quaternion format. 
 
 ```fortran
 qu
