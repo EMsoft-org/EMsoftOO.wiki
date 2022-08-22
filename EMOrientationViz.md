@@ -2,6 +2,11 @@
 
 This program can be used to generate visualizations of sets of orientations. In its current version, the program has two output modes: PoVray files (.pov) and a binary format established by the Medical Research Council (.mrc), which is readable by programs such as IMod, Chimera, and FIJI/ImageJ. The PoVray output is a text file that describes a 3D scene that is then rendered by the PoVray program; on Mac OS X, one of the better versions is the POVRay3_7_Unofficial version (https://www.povray.org/ for official version, https://macdownload.informer.com/povray-unofficial/ for unofficial version).  On Windows and Linux some versions are available, and the source code is also available.
 
+The visualizations in this program are described in the following two papers:
+
+* P.G. Callahan, M.P. Echlin, M.A. Groeber, T.M. Pollock, and M. De Graef. "3D texture visualization approaches: Theoretical Analysis and Examples". J. Applied Crystallography, 50, 430-440 (2017). [DOI](https://doi.org/http://dx.doi.org/10.1107/S1600576717001157)
+* P.G. Callahan, M. Echlin, T.M. Pollock, F. Ram, S. Singh, and M. De Graef. "3D Texture Visualization Approaches: Applications to Nickel and Titanium Alloys". J. Appl. Crystal. 50, 1267-1279 (2017).  [DOI](https://doi.org/http://dx.doi.org/10.1107/S1600576717010470)
+
 
 The program uses the standard name list approach and the name list template file can be obtained with the -t command line option; rename the file to EMOrientationViz.nml.  
 
