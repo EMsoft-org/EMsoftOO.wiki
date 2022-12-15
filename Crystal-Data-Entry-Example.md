@@ -1,19 +1,28 @@
 ## Example 1: Crystal Data File Creation
 
-On this page we explain how to generate a crystal structure input file using the command line program **EMmkxtal**.  This can also be done via the **EMsoftWorkbench** GUI.
+On this page we explain how to generate a crystal structure input file using the command line program **EMmkxtal**.
 
 ### Gathering all the necessary parameters
-Before you can generate a crystal structure input file, you need to find the following pieces of information from the literature:
+Before you can generate a crystal structure input file, you need to find the following pieces of information from the literature (for instance, from a .cif file) :
 
 1. *Chemical Formula*:  this will be useful to generate the filename.
-1. *Crystal system*: cubic, tetragonal, hexagonal, orthorhombic, rhombohedral, monoclinic or anorthic (triclinic).
-1. *Lattice Parameters*: depending on the crystal system, you may only need one parameter, or all six.
-1. *Space group number*: a number between 1 and 230; EMsoft uses the International Tables for Crystallography, Volume A, for all crystallographic conventions. Only standard settings are available for the standard space group symbols (International Notation), but some space groups may have two origin settings.  In addition, there is now support for the Hall Space Group Symbols; **EMmkxtal** supports 530 different space group strings using the Hall symbols (see [this website](http://cci.lbl.gov/sginfo/hall_symbols.html) for a detailed description of the Hall Space Group notation; see also example 3 at the end of this wiki.)
-1. *Atom coordinates*: these are fractional coordinates, and you will need one triplet for each atom in the asymmetric unit.
-1. *Site occupation parameters*: in the range [0..1], these parameters describe the occupation of each lattice site.  Generally, those numbers are set to 1.0.
-1. *Debye-Waller factors*: for each atom in the asymmetric unit, we also need the value of the isotropic Debye-Waller factor in units of nm^2. If this factor is not known for your material, then you will need to set a reasonable value; experience has shown that a value in the range [0.004,0.006] is almost always resonable.
+2. *Crystal system*: cubic, tetragonal, hexagonal, orthorhombic, trigonal, monoclinic or anorthic (triclinic).
+3. *Lattice Parameters*: depending on the crystal system, you may only need one parameter, or all six.
+4. *Space group number*: a number between 1 and 230; **EMsoft** uses the International Tables for Crystallography, Volume A, for all crystallographic conventions. Only standard settings are available for the standard space group symbols (International Notation), but some space groups may have two origin settings.  In addition, there is now support for the Hall Space Group Symbols; **EMmkxtal** supports 530 different space group strings using the Hall symbols (see [this website](http://cci.lbl.gov/sginfo/hall_symbols.html) for a detailed description of the Hall Space Group notation; see also example 3 at the end of this wiki.)  The Hall Space Group Symbols should be used for all non-standard space group settings for monoclinic, orthorhombic and trigonal crystal systems.
+5. *Atomic numbers*: this does not need any explanation.
+6. *Atom coordinates*: these are fractional coordinates, and you will need one triplet for each atom in the asymmetric unit.
+7. *Site occupation parameters*: in the range [0..1], these parameters describe the occupation of each lattice site.  Generally, those numbers are set to 1.0.
+8. *Debye-Waller factors*: for each atom in the asymmetric unit, we also need the value of the isotropic Debye-Waller factor in units of nm^2. If this factor is not known for your material, then you will need to set a reasonable value; experience has shown that a value in the range [0.004,0.006] is almost always resonable.
 
 For this example, we will use the structure of Nickel, which has a lattice parameter of *0.35236 nm* and belongs to space group *225* (Fm-3m). The asymmetric unit consists of only one atom, Ni, with atomic number *28*, at position *(0.0,0.0,0.0)*, full site occupation of *1*, and a Debye-Waller factor of *0.0035 nm^2* at room temperature. [For a listing of DW factors for elemental crystals, a good reference is: L.-M. Peng, G. Ren, S.L. Dudarev, and M.J. Whelan. *Debye–Waller Factors and Absorptive Scattering Factors of Elemental Crystals*. Acta Crystall. A, **52**:456–470, 1996 [DOI](https://doi.org/10.1107/S010876739600089X)] 
+
+It should be noted that **EMsoft** does not provide direct support for trigonal crystal structures in the rhombohedral unit cell; while **EMmkxtal** allows for such structures to be entered, they are automatically converted to the hexagonal setting before they are stored in the output .xtal file.
+
+Below, we list three examples:
+
+1. Entering the data using coordinate triplets
+2. Entering the data using Wyckoff positions
+3. Using the Hall Space Group symbols
 
 ### Example 1: Entering the data using coordinate triplets
 From the command line, start the **EMmkxtal** program. The program will print out a few messages and then asks for the crystal system:
