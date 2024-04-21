@@ -5,6 +5,7 @@
 <details><summary>SEM Modalities</summary>
     &nbsp; &nbsp; - [[Monte Carlo Simulations]]<br>
     &nbsp; &nbsp; - [[EBSD Master Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[EBSD Depth Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[TKD Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[ECP Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[Overlap Master Patterns]]<br>
@@ -16,6 +17,7 @@
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
     &nbsp; &nbsp; - [[Ion-induced Secondary Electron Master Pattern]]<br>
     &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>
+    &nbsp; &nbsp; - [[4DEBSD]]<br>
 </details>
 <details><summary>TEM Modalities</summary>
     &nbsp; &nbsp; - [[HH4]]<br>

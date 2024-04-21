@@ -3,6 +3,7 @@
 This example concerns the simulation of a series of EECI images for a combination of lattice defects in a GaP foil. The **EMECCI** program requires four different input files for the foil information, the defect configuration, the BetheParameters for the dynamical simulation, and the general setup. We will use the default BetheParameters.nml file for this example.
 
 The foil information is specified as follows in the file *EMfoil.json*:
+
 ```fortran
  {
      "FoilDescriptor": {
@@ -26,6 +27,7 @@ The foil information is specified as follows in the file *EMfoil.json*:
 The elastic moduli are only used for fully embedded dislocations that do not intersect the foil surface (and we do not use any of those in this example, so the values do not matter).
 
 The defect configuration file contains five surface-penetrating dislocations, one screw dislocation at the center of the image with line direction parallel to the foil normal, and four inclined dislocations; and a stacking-fault tetrahedron on four different SF planes.
+
 ```fortran
  {
      "DefectDescriptors": {
@@ -116,6 +118,7 @@ The defect configuration file contains five surface-penetrating dislocations, on
 ```
 
 The *EMECCI.nml* input file has the following parameters:
+
 ```fortran
  &ECCIlist
 ! The line above must not be changed
