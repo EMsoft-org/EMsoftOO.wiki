@@ -13,6 +13,7 @@
     &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[TKD Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[Dictionary Indexing]]<br>
+    &nbsp; &nbsp; - [[EMHROSM]]<br>
     &nbsp; &nbsp; - [[EBSD Spherical Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
     &nbsp; &nbsp; - [[Ion-induced Secondary Electron Master Pattern]]<br>
@@ -33,8 +34,6 @@
 </details
 <details><summary>General Parameter Definitions</summary>
 	* [[Foil Defect Configuration Definitions]]
-</details>
-<details><summary>[[EMsoftWorkbench]]</summary>
 </details>
 <details><summary>[[Utility Programs]]</summary>
 	&nbsp; &nbsp; - [[EMConvertOrientations]]<br>
