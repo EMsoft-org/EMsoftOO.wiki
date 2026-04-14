@@ -26,6 +26,8 @@ Details on the misorientation sampling approach can be found in the following pa
 
 Sampling mode 5 is based on a paper by M. Alexa entitled [*Super-Fibonacci Spirals: Fast, Low-Discrepancy Sampling of SO(3)*](https://doi.org/10.1109/CVPR52688.2022.00811). This approach employs uniform sampling inside a cylinder which is then mapped onto SO(3) using an equal-volume mapping.  This option was added on 12/21/22 and is still being evaluated in terms of its usefulness for dictionary indexing.  There is an example at the end of this document.
 
+An improved version of uniform sampling in a crystallographic fundamental zone was implemented based on Knothe-Rosenblatt (KR) rearrangement of a a uniform sampling of the homochoric ball.  The theory for this KR rearrangement was worked out by Z. Varley and is currently under review (Journal of Applied Crystallography) This new sampling mode can be turned on by means of a KRremapping parameter in the name list file; see below for more details.
+
 ## Point group identifiers ##
 Crystallographic point groups are identified by an integer from 1 to 32 according to the International Tables for Crystallography (Volume A). The valid numbers, along with the corresponding Hermann-Mauguin point group symbols, are listed here, along with the point group symbol between double quotation marks, the corresponding rotation group and its order M (in bold face):
 
@@ -60,8 +62,12 @@ The default entries in the template name list file are as follows:
 ! 'RFZ' standard Rodrigues FZ; 
 ! 'MIS' misorientation ball sampling; 
 ! 'MAR' for Marsaglia random unit quaternion generation; 
+! 'SHO' for the Shoemake algorithm;
 ! 'UNI' for linear uniform random quaternions;
 ! 'SFS' for Super-Fibonacci sampling; 
+! 'vMF' von Mises-Fisher sampling on the three-sphere (non-uniform);
+! 'WAT' Watson sampling on the three-sphere (non-uniform);
+! 'TXC' sample one or more texture components using Watson sampling of the three-sphere
 ! 'CON' conical sampling;  [experimental]
 ! 'FIB' for uniform fiber texture sampling. [experimental]
  samplemode = 'RFZ'
@@ -82,7 +88,20 @@ The default entries in the template name list file are as follows:
 !#9:    '4', #10:   '-4', #11:   '4/m', #12: '422', #13: '4mm', #14: '-42m', #15: '4/mmm', #16:    '3'
 !#17:  '-3', #18:   '32', #19:    '3m', #20: '-3m', #21:   '6', #22:   '-6', #23:   '6/m', #24:  '622'
 !#25: '6mm', #26: '-6m2', #27: '6/mmm', #28:  '23', #29:  'm3', #30:  '432', #31:  '-43m', #32: 'm-3m'
+! additional point groups (note that not all EMsoftOO functionality may be available for these groups)
+!#33: '532', #34: ' 822', #35:  '1022', #36:'1222', #37: '312', #38:  '31m', #39:  '-31m', #40: '-4m2'
+!#41:'-62m'
  pgnum = 32,
+!
+! To obtain the alternative settings of several of the point groups one must use
+! the qFZ parameter defined above... This is the case for the following
+! point groups:
+! #14: -42m -> -4m2  [qFZ = 0.9999994050D0, 0.0D0, 0.0D0, 0.0010908306D0]
+! #18: 32 -> 312     [qFZ = 0.9999989423D0, 0.0D0, 0.0D0, 0.0014544405D0]
+! #19: 3m -> 31m
+! #20: -3m -> -31m
+! #26: -6m2 -> -62m  [qFZ = 0.9999997356D0, 0.0D0, 0.0D0, 0.0007272205D0]
+! 
 ! euler angle output file name
  euoutname = 'undefined',
 ! cubochoric output file name
@@ -102,16 +121,20 @@ The default entries in the template name list file are as follows:
 ! rotation vector output file name
  rvoutname = 'undefined',
 !
-! if a zone plate representation of the orientation set is needed, 
-! change this parameter to a tiff filename (relative to EMdatapathname)
- zoneplate = 'undefined',
 !=================
 ! parameters for RFZ mode
 !=================
 ! number of sampling points along cube semi-edge
  nsteps = 100,
 ! grid type: 0 contains origin, 1 is has origin at center of grid box
+! if SamplingLattice - 'cF', then gridtype will automatically be set to 1
  gridtype = 0,
+! NEW FEATURE: SamplingLattice allows the user to select a Bravais lattice type
+! for sampling... currently available 'cP' (default), and 'cF' (more dense sampling...)
+ SamplingLattice = 'cP',
+! NEW FEATURE: Knothe-Rosenblatt remapping of points already sampled in the RFZ
+! this produces a more uniform set of points, in particular near the RFZ boundaries
+ KRremapping = .FALSE., 
 !=================
 ! parameters for FIB mode
 !=================
@@ -136,6 +159,19 @@ The default entries in the template name list file are as follows:
 !=================
 ! set the number of samples to be generated
  norientations = 100000,
+! random number generator seed (integer)
+ seed = 1234,
+!=================
+! parameters for TXC texture component sampling; enter up to five texture components
+! each of them will be sampled using Watson sampling with the given orientation spread tcos
+! Delta-theta in degrees. Texture components are defined in the crystal frame as (hkl)[uvw].
+! Leave the norient parameters (number of orientations to sample for each texture component) 
+! set to zero if not using all five texture components.
+!=================
+ hkl = 0, 0, 0,   0, 0, 0,   0, 0, 0,   0, 0, 0,   0, 0, 0,
+ uvw = 0, 0, 0,   0, 0, 0,   0, 0, 0,   0, 0, 0,   0, 0, 0,
+ tcos = 5.D0, 0.D0, 0.D0, 0.D0, 0.D0,
+ norient = 100000, 0, 0, 0, 0,
  /
 ```
 
@@ -194,7 +230,7 @@ ro
 ```
 
 ## Example 3 ##
-In this final example we use the super-Fibonacci sampling approach to generate a collection of orientations with low dispersion (see paper cited above).  The essential portion of the namelist file is as follows:
+In this example we use the super-Fibonacci sampling approach to generate a collection of orientations with low dispersion (see paper cited above).  The essential portion of the namelist file is as follows:
 
 ```fortran
  &RFZlist
@@ -220,9 +256,41 @@ qu
       0.000000000       0.003365504       0.938651233       0.344851468
 ...
 ```
-When the ppoint group number is set to a value different from 1, the total number of orientations generated by this approach may be slightly different from the target number.  For instance, for pgnum=32, the algorithm generates 400,005 orientations.  This discrepancy is due to rounding issues near fundamental zone facets. 
+When the point group number is set to a value different from 1, the total number of orientations generated by this approach may be slightly different from the target number.  For instance, for pgnum=32, the algorithm generates 400,005 orientations.  This discrepancy is due to rounding issues near fundamental zone facets. 
+
+## Example 4 ##
+This final example deals with the new Knothe-Rosenblatt (KR) rearrangement option, set by the **KRremapping** parameter in the name list file.  The name list parameters are similar to those used for the standard RFZ sample mode, but there is a subtle difference between the conventional mode and the resampling mode.  Let us generate two orientation samples for the tetrahedral rotation group (#28): the first one uses normal RFZ rejection sampling (generate a uniform array of points in the cubochoric cube and eliminate those points that do not fall inside the tetrahedral fundamental zone), the second one uses KR remapping for which the complete cubochoric cube is filled with a regular array of points, and then *all of those points* are remapped into the fundamental zone.  Note that **nsteps** for the KR remapping approach should therefore be much smaller than for regular RFZ rejection sampling (typically around one third the value to end up with a similar number of orientations). 
+
+Here is the minimal name list for the conventional sampling (this generates a list of 83,337 orientations): 
+
+```fortran
+ &RFZlist
+ samplemode = 'RFZ'
+ pgnum = 28,
+ nsteps = 50,
+ quoutname = 'quats.txt',
+ KRremapping = .FALSE.,
+ /
+```
+and here is the list for KR sampling (this generates 68,921 orientations):
+
+```fortran
+ &RFZlist
+ samplemode = 'RFZ'
+ pgnum = 28,
+ nsteps = 20,
+ quoutname = 'quatsKR.txt',
+ KRremapping = .TRUE.,
+ /
+```
+Stereographic renderings of the two sampling approaches are shown in the figure below (generated with the **EMOrientationViz** program). The traditional sampling (left) gives rise to orientations distributed on concentric spheres, whereas the KR sampling (right) produces a more uniform distribution.
+
+![Figure 1](images/tetrasampling.jpeg)
 
 # Representing Orientations as a Zone Plate #
+
+*Note that his functionality has been taken over by the EMCliffordTorus program*
+
 The paper on the Super-Fibonacci sampling algorithm describes a method to display a range of orientations in a 2-D "zone plate" based on a sectioning of the Clifford Torus.  The **EMsampleRFZ** program has an option to generate a tiff file with the zone plate containing information for the specific set of sampled orientations; this will work regardless of the sampling mode.  Details can be found in the paper.  This is an experimental feature; it is not clear whether or not this is a useful option to have.  To use this option, simply set the *zoneplate* parameter to a path to a .tiff file (i.e., replace "undefined" by the desired filename).
 
 The zone plate is defined as a square with dimensions [-pi,pi] along both horizontal and vertical directions. Each orientation quaternion is first projected onto the Clifford torus, which is defined by having the sum of the squares of the first two quaternion components be equal to 1/2, and the same for the sum of the last two components; in other words, the quaternion components are pairwise renormalized to 1/2.  Then each pair is converted via the arc-tangent function to a point with coordinates (atan2(q1,q0), atan2(q3,q2)) in the zone plate (qi are the quaternion components on the Clifford torus). At that location, a narrow 2D Gaussian is added to the zone plate, and this process is repeated for all quaternions.  The amplitude of the Gaussian is modulated by the zoe plate function <img src="https://latex.codecogs.com/svg.latex?z(q)=(1+\cos(k\,d(q,r)^2)/2"> where <img src="https://latex.codecogs.com/svg.latex?d(q,r)=\arccos\vert q\cdot r\vert"> is the geodesic distance between the quaternion and a reference quaternion <img src="https://latex.codecogs.com/svg.latex?r=[s,0,s,0]"> (with <img src="https://latex.codecogs.com/svg.latex?s=1/\sqrt{2}">) on the Clifford torus.  This function modulates the intensities and makes it easier to see uneven distributions of orientations.
@@ -234,15 +302,15 @@ The figure below shows the zone plates for four different samplings:
 * bottom left: uniform sampling using the Mersenne twister;
 * bottom right: cubochoric sampling without symmetry, but with a reduction of -q to q; this results in the absence of intensity on both sides of the zone plate. Note that this was carried out with gridtype=1.
 
-![Figure 1](images/zoneplates.jpeg)
+![Figure 2](images/zoneplates.jpeg)
 
 Note that the super-Fibonacci sampling produces the most regular zone plate and is therefore the most regular orientation sampling approach. Marsaglia sampling shows a non-uniformity in the intensities with some vertical banding, whereas uniform Mersenne twister sampling shows a 2D grid of non-uniformity.  The cubochoric sampling approach is close to the perfect super-Fibonacci result but has some weak highly localized non-uniformities that show up as faint horizontal streaks.
 
 When crystal symmetry is applied, RFZ sampling shows intensity in a sub-region of the zone plate.  For point group 4/m, the zone plate for cubochoric sampling is shown on the left below.  Note that the intensities are non-uniform in this case due to the fact that a crystallographic sub-space of SO(3) is being sampled. On the right, RFZ sampling for point group m -3 m is shown.  The bottom row shows the same point group zone plates but this time for super-Fibonacci sampling.  These plots suggest that super-Fibonacci sampling should be preferred over the cubochoric sampling that has been used for dictionary indexing so far.
 
-![Figure 2](images/zoneplates2.jpeg)
+![Figure 3](images/zoneplates2.jpeg)
 
 The final figure below shows the zone plates for the 11 rotational point groups using the super-Fibonacci sampling method.
 
-![Figure 3](images/zoneplates_pgs.jpeg)
+![Figure 4](images/zoneplates_pgs.jpeg)
 
