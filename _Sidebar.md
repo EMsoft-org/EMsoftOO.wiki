@@ -40,7 +40,7 @@
 	&nbsp; &nbsp; - [[EMDisorientations]]<br>
 	&nbsp; &nbsp; - [[EMHOLZ]]<br>
 	&nbsp; &nbsp; - [[EMKikuchiMap]]<br>
-	&nbsp; &nbsp; - [[EMOpenCLinfo]]<br>
+	&nbsp; &nbsp; - [[EMGPUinfo]]<br>
 	&nbsp; &nbsp; - [[EMZAgeom]]<br>
 	&nbsp; &nbsp; - [[EMcuboMK]]<br>
 	&nbsp; &nbsp; - [[EMdpextract]]<br>

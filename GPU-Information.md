@@ -1,6 +1,30 @@
 ### Obtaining GPU Information on your System
 
-An auxiliary program, *EMOpenCLinfo*, can be used to obtain information about the available GPU(s) on your system. As an example, on a 2015 MacBook Pro, the relevant portion of the output of this program is:
+An auxiliary program, *EMGPUinfo* (formerly *EMOpenCLinfo*; the old name still works as an alias), can be used to obtain information about the available GPU(s) on your system. The exact output depends on which GPU backend EMsoftOO was built with:
+
+- On **Apple Metal** builds (the default on macOS), it lists every Metal device with its attributes and limits. For example, on an Apple M1 Ultra:
+
+```
+GPU backend: Apple Metal
+------------------------
+Number of Metal devices:  1
+------------------------
+Device # 1
+  Name:                     Apple M1 Ultra
+  Attributes:               unified-memory
+  Location:                 built-in
+  Registry ID:              4294971305
+  Recommended working set:  96.00 GB
+  Max buffer length:        73728.0 MB
+  Currently allocated:      0.1 MB
+  Max threadgroup memory:   32 KB
+  Max threads/threadgroup:  1024 x 1024 x 1024
+------------------------
+```
+
+  On Apple Silicon there is normally a single device and no platform/device IDs need to be chosen (the system default device is used). The Metal report has no notion of separate "platforms"; the OpenCL-style platform/device IDs in the namelist files are ignored on the Metal backend.
+
+- On **OpenCL** builds (Windows, Linux, and macOS with `-DEMsoftOO_ENABLE_Metal_SUPPORT=OFF`), it lists the OpenCL platforms and their CPU/GPU devices. As an example, on a 2015 MacBook Pro, the relevant portion of the output of this program is:
 
 ```fortran
 Number of Platforms: 1

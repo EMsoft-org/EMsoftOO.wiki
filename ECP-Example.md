@@ -5,7 +5,7 @@ On this page, we cover an explicit example of an ECP pattern simulation, from th
 To set up the simulation parameters, go to the folder where you wish to keep the data and type
 
 ```fortran
-EMMCOpenCL -t
+EMMCGPU -t
 ```
 Rename the resulting template file to whatever name you prefer to use, and make sure to use the extension *.nml*. Edit the *filename.nml* file with the correct parameters for a Ni ECP run: the majority of tje parameters are the same as for the EBSD example, with the following exceptions:
 
@@ -20,7 +20,7 @@ Make sure that you follow the convention for file pathnames followed in *EMsoft*
 Then execute the program as follows:
 
 ```fortran
-EMMCOpenCL filename.nml
+EMMCGPU filename.nml
 ```
 This will produce a lot of output; after the standard program header and information about the crystal structure, the OpenCL portion of the program will start with the following output (the numbers are just examples and do not necessarily represent the output for the Ni run):
 
@@ -57,7 +57,7 @@ Total number of BSE1 electrons =         810750
 Backscatter yield =       0.000405
 Total execution time [s] =                   75
 ```
-The **EMMCOpenCL** program creates an HDF5-formatted output file that contains the Monte Carlo depth and directional histograms in square Lambert equal-area projection format. You can use any other program with HDF5 capability (Matlab, IDL, HDFview, ...) to analyze the contents of the output file.
+The **EMMCGPU** program creates an HDF5-formatted output file that contains the Monte Carlo depth and directional histograms in square Lambert equal-area projection format. You can use any other program with HDF5 capability (Matlab, IDL, HDFview, ...) to analyze the contents of the output file.
 
 As an example, here are the Monte Carlo output profiles for the top kV energy bin, displayed as a square Lambert projection.
 

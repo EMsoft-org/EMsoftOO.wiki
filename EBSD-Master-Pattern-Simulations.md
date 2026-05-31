@@ -41,7 +41,7 @@ The second template file, *EMEBSDmaster.template*, contains the following parame
  npx = 500,
 ! number of OpenMP threads (0 to use the maximum available)
  nthreads = 1,
-! name of the energy statistics file produced by EMMCOpenCL program; relative to EMdatapathname;
+! name of the energy statistics file produced by EMMCGPU program; relative to EMdatapathname;
 ! this file will also contain the output data of the master program
  energyfile = 'MCoutput.h5',
 ! BetheParameters file name
@@ -50,7 +50,7 @@ The second template file, *EMEBSDmaster.template*, contains the following parame
  kinematical = .FALSE., 
 ! do you wish to receive a notification (Email or Slack) when the program completes ?
  Notify = 'Off', 
-! name of EMMCOpenCL output file to be used to copy the MC data from for this master pattern run;
+! name of EMMCGPU output file to be used to copy the MC data from for this master pattern run;
 ! This can be used to perform multiple master pattern runs starting from the same MC data set without
 ! having to rerun the MC computation.  Leave this variable set to 'undefined' if not needed.
  copyfromenergyfile = 'undefined',

@@ -6,7 +6,7 @@ On this page, we cover an explicit example of an EBSD pattern simulation, from t
 To set up the simulation parameters, go to the folder where you wish to keep the data and type
 
 ```fortran
-EMMCOpenCL -t
+EMMCGPU -t
 ```
 
 Rename the resulting template file to whatever name you prefer to use, and make sure to use the extension *.nml*. Edit the *filename.nml* file with the correct parameters for a Ni EBSD run: set the *mode* to *full*, set the *xtalname* variable to *Ni.xtal*, set the sample tilt angle (typically 70°), set the GPU platform and device IDs, set the incident beam energy to 20 (in keV) and the energy below which not to consider any electrons (10), along with the energy bin size (1), set the maximum depth from which to consider BSEs along with the depth bin size, and set the name of the output file.  Make sure that you follow the convention for file pathnames followed in *EMsoft*.  Save the namelist file. It is recommended that output filenames have the form *Ni-master-20kV.h5*, i.e., the compound name followed by master and the microscope accelerating voltage.
@@ -14,7 +14,7 @@ Rename the resulting template file to whatever name you prefer to use, and make 
 Then execute the program as follows:
 
 ```fortran
-EMMCOpenCL filename.nml
+EMMCGPU filename.nml
 ```
 This will produce a lot of output; after the standard program header and information about the crystal structure, the OpenCL portion of the program will start with the following output (the numbers are just examples and do not necessarily represent the output for the Ni run):
 
@@ -47,7 +47,7 @@ Total execution time [s] =                  287
 ```
 On a high end gaming card, e.g., the NVidia GTX 1080 card, a Monte Carlo run with 2 billion incident electrons will take about 4-5 minutes; a run with the CPU-based **EMMC** program will take several hours.
 
-The **EMMCOpenCL** program creates an HDF5-formatted output file that contains the Monte Carlo depth and directional histograms  in square Lambert equal-area projection format. You can use the **EMsoftWorkbench** to visualize the Monte Carlo results; alternatively, you can use any other program with HDF5 capability (Matlab, IDL, HDFview, ...) to analyze the contents of the output file.
+The **EMMCGPU** program creates an HDF5-formatted output file that contains the Monte Carlo depth and directional histograms  in square Lambert equal-area projection format. You can use the **EMsoftWorkbench** to visualize the Monte Carlo results; alternatively, you can use any other program with HDF5 capability (Matlab, IDL, HDFview, ...) to analyze the contents of the output file.
 
 As an example, here are the Monte Carlo output profiles for the 19 kV energy bin, displayed as a square Lambert projection and the corresponding stereographic projection.
 
