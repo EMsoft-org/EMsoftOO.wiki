@@ -28,4 +28,4 @@ The contents of the file are as follows:
  
 Example kinematical master patterns for alpha-Ti at 20 kV are shown below, lines on the left, bands on the right. For a dynamical master pattern one should use the EMMCOpenCL - EMEBSDmaster sequence of programs.
  
-![Ti alpha kinematical line and band master patterns](images/kinematical.jpeg)
+![Ti alpha kinematical line and band master patterns](images/kinematical.jpeg)\
