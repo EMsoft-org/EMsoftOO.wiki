@@ -37,6 +37,7 @@
 </details>
 <details><summary>[[Utility Programs]]</summary>
 	&nbsp; &nbsp; - [[EMConvertOrientations]]<br>
+	&nbsp; &nbsp; - [[EMCliffordTorus]]<br>
 	&nbsp; &nbsp; - [[EMDisorientations]]<br>
 	&nbsp; &nbsp; - [[EMHOLZ]]<br>
 	&nbsp; &nbsp; - [[EMKikuchiMap]]<br>
