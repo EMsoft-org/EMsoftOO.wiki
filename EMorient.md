@@ -27,4 +27,4 @@ Transformation matrix for orientation relation
   Enter Postscript file name : test.ps
 ```
 
-![Stereographic projection of two crystals with an OR](images/EMorient.jpeg)
+![Stereographic projection of two crystals with an OR](images/EMorient.jpeg)\

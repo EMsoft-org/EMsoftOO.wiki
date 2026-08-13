@@ -104,9 +104,9 @@ eu
 we obtain the following Laue patterns
 
 
-![Laue transmission pattern for calcite](images/tri_0001.jpeg)
+![Laue transmission pattern for calcite](images/tri_0001.jpeg)\
 
-![Laue transmission pattern for calcite](images/tri_0002.jpeg)
+![Laue transmission pattern for calcite](images/tri_0002.jpeg)\
 
-![Laue transmission pattern for calcite](images/tri_0003.jpeg)
+![Laue transmission pattern for calcite](images/tri_0003.jpeg)\
 

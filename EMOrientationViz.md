@@ -103,5 +103,5 @@ To visualize this orientation distribution in the 3D stereographic representatio
 This generates a *ordist-st.pov* file which, when rendered, produces the figure on the left below.  When the *distance* parameter is set to 0.5, the figure on the right is obtained. Note that the FZ boundaries are slightly curved in this representation.
 
 
- ![orientation dataset in the 3D stereographic projection representation (zoomed in on the right)](images/3Dstereographic_image.jpeg)
+![orientation dataset in the 3D stereographic projection representation (zoomed in on the right)](images/3Dstereographic_image.jpeg)\
 

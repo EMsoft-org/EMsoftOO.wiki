@@ -75,7 +75,7 @@ make -j8
 
 We are working with Docker and using HPC `module` environments. We did a scale-up experiment on the Nvidia DGX box using the EMTKDmaster binary. It has 20 physical cores and 40 apparent cores (hyperthreading). It was almost linear up to 20 OpenMP threads, and then rolled off when we tried 35.
 
-![Speedup chart for the EMTKDmaster program on the Nvidia DGX box](images/ORNL-speedupchart.png)
+![Speedup chart for the EMTKDmaster program on the Nvidia DGX box](images/ORNL-speedupchart.png)\
 
 We focused on the docker setup which we implemented via the dockerfile below. We then built this into a container that we can move between the DGX-DL (which is Ubuntu 16.04) and the Openstack Instance (which is CentOS 7.4) via a internal "registry" for this container.
 

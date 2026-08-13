@@ -285,7 +285,7 @@ and here is the list for KR sampling (this generates 68,921 orientations):
 ```
 Stereographic renderings of the two sampling approaches are shown in the figure below (generated with the **EMOrientationViz** program). The traditional sampling (left) gives rise to orientations distributed on concentric spheres, whereas the KR sampling (right) produces a more uniform distribution.
 
-![Figure 1](images/tetrasampling.jpeg)
+![Figure 1](images/tetrasampling.jpeg)\
 
 # Representing Orientations as a Zone Plate #
 
@@ -302,15 +302,15 @@ The figure below shows the zone plates for four different samplings:
 * bottom left: uniform sampling using the Mersenne twister;
 * bottom right: cubochoric sampling without symmetry, but with a reduction of -q to q; this results in the absence of intensity on both sides of the zone plate. Note that this was carried out with gridtype=1.
 
-![Figure 2](images/zoneplates.jpeg)
+![Figure 2](images/zoneplates.jpeg)\
 
 Note that the super-Fibonacci sampling produces the most regular zone plate and is therefore the most regular orientation sampling approach. Marsaglia sampling shows a non-uniformity in the intensities with some vertical banding, whereas uniform Mersenne twister sampling shows a 2D grid of non-uniformity.  The cubochoric sampling approach is close to the perfect super-Fibonacci result but has some weak highly localized non-uniformities that show up as faint horizontal streaks.
 
 When crystal symmetry is applied, RFZ sampling shows intensity in a sub-region of the zone plate.  For point group 4/m, the zone plate for cubochoric sampling is shown on the left below.  Note that the intensities are non-uniform in this case due to the fact that a crystallographic sub-space of SO(3) is being sampled. On the right, RFZ sampling for point group m -3 m is shown.  The bottom row shows the same point group zone plates but this time for super-Fibonacci sampling.  These plots suggest that super-Fibonacci sampling should be preferred over the cubochoric sampling that has been used for dictionary indexing so far.
 
-![Figure 3](images/zoneplates2.jpeg)
+![Figure 3](images/zoneplates2.jpeg)\
 
 The final figure below shows the zone plates for the 11 rotational point groups using the super-Fibonacci sampling method.
 
-![Figure 4](images/zoneplates_pgs.jpeg)
+![Figure 4](images/zoneplates_pgs.jpeg)\
 

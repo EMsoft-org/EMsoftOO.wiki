@@ -47,4 +47,4 @@ As an example, let's assume that we have two DI dot product files, one for Ti-al
 ```
 The resulting color phase map looks as follows, with the beta phase in yellow and the alpha laths in cyan:
 
-![Ti alpha-beta color phase map](images/phasemap.jpeg)
+![Ti alpha-beta color phase map](images/phasemap.jpeg)\

@@ -60,4 +60,4 @@ As an example of a nice application of this program, we consider a 70% cold-roll
 
 The field of view is 145 micron wide.  On the left, the result from a standard EMDI run is shown; some weak contrast is visible inside each of the grains.  On the right, the result of an EMHROSM run is shown (both images are montages of 3x3 OSM maps); the dislocation walls inside each grain are clearly visible with strong contrast.
 
-![(left) OSM after standard DI run; (right) result from HROSM run](images/Al-HROSM.jpeg)
+![(left) OSM after standard DI run; (right) result from HROSM run](images/Al-HROSM.jpeg)\

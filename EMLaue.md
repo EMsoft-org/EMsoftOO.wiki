@@ -74,7 +74,7 @@ eu
       0.000000      0.000000      0.000000
 ```
 
-![Laue transmission pattern for calcite](images/Calcite-transmission.jpeg)
+![Laue transmission pattern for calcite](images/Calcite-transmission.jpeg)\
 
-![Laue reflection pattern for calcite](images/Calcite-reflection.jpeg)
+![Laue reflection pattern for calcite](images/Calcite-reflection.jpeg)\
 

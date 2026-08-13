@@ -61,20 +61,20 @@ Creating ZAP[  4  1  0] :  Number of reflections :          15
 The output is a PostScript file with several pages (6, in this case):
 
 Crystal structure information, including atom coordinates and metric tensors/structure matrices:
-![page 1](images/EMxtalinfo1.jpeg)
+![page 1](images/EMxtalinfo1.jpeg)\
 
 Fourier coefficients of the lattice potential along with extinction distances and absorption lengths:
-![page 2](images/EMxtalinfo2.jpeg)
+![page 2](images/EMxtalinfo2.jpeg)\
 
 Direct space stereographic projection:
-![page 3](images/EMxtalinfo3.jpeg)
+![page 3](images/EMxtalinfo3.jpeg)\
 
 Reciprocal space stereographic projection:
-![page 4](images/EMxtalinfo4.jpeg)
+![page 4](images/EMxtalinfo4.jpeg)\
 
 One or more pages of kinematical diffraction patterns:
-![page 5](images/EMxtalinfo5.jpeg)
-![page 6](images/EMxtalinfo6.jpeg)
+![page 5](images/EMxtalinfo5.jpeg)\
+![page 6](images/EMxtalinfo6.jpeg)\
 
 
 

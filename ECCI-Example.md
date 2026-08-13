@@ -179,7 +179,7 @@ The *EMECCI.nml* input file has the following parameters:
 ```
 Execution of this program will generate an array of 113 ECCI images centered around the [001] zone axis. A small portion of the full image montage is shown below.
 
-![20 keV ECCI images for faults in GaP; [001] orientation](images/ECCIexampleGaP.jpeg)
+![20 keV ECCI images for faults in GaP; [001] orientation](images/ECCIexampleGaP.jpeg)\
 
 
 

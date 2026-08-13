@@ -59,5 +59,5 @@ Creating ZAP[  3  2  2] :  Number of reflections :          35
 ```
 This will draw a powder diffraction pattern (just rings, really) and 11 zone axis diffraction patterns (kinematical) with extinctions indicated and reflections labeled.
 
-![page 1](images/EMzap1.jpeg)
-![page 2](images/EMzap2.jpeg)
+![page 1](images/EMzap1.jpeg)\
+![page 2](images/EMzap2.jpeg)\

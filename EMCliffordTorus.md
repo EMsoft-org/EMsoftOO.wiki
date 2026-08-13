@@ -70,5 +70,5 @@ EMCliffordTorus filename.nml
 ```
 As an example, let's use the *EMsampleRFZ* program with **samplemode** set to 'MIS' for misorientation ball sampling with a radius of $20^{\circ}$. We produce two orientation files, one for the cubic texture by setting **rodrigues** to $(0,0,1,0)$, and one for a Goss texture with **rodrigues** set to $(1,1,0,0.41421357)$ (the last entry is $\tan(\omega/2)$ with $\omega=\pi/4$). The resulting color maps are shown below with the cube texture on the left, the Goss texture in the middle, and the combined texture on the right. 
 
-![Cube, Goss, and combined RGB square torus maps](images/Clifford.jpeg)
+![Cube, Goss, and combined RGB square torus maps](images/Clifford.jpeg)\
 

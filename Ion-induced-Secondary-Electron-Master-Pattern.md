@@ -5,7 +5,7 @@ This program generates a master pattern for the ion-induced secondary electron i
 
 The reason for developing this program goes back to a well known IN100 serial sectioning data set acquired by M. Uchic and colleagues at the Air Force Research Laboratory in Dayton OH around 2004. For each slice there is an EBSD orientation map as well as four ion-induced secondary electron (ISE) images at different sample tilt angles.  Thus, for each image pixel there are four different intensity values that can be related to orientations.  Back-projecting these intensities onto a stereographic projection and smoothing somewhat, the following projection is obtained (IN100 is a nickel-based polycrystalline superalloy, so the structure is fcc):
 
-![Reconstruction of the ISE intensity vs. orientation](images/IN100-ISE.jpeg)![Simulation of the ISE intensity vs. orientation](images/IN100-ISE-simulation.jpeg)
+![Reconstruction of the ISE intensity vs. orientation](images/IN100-ISE.jpeg)![Simulation of the ISE intensity vs. orientation](images/IN100-ISE-simulation.jpeg)\
 
 The *EMISEmaster* program can be used to compute such a projection for an arbitrary crystal structure; the simulated pattern for Ni is shown on the right above. 
 
@@ -40,4 +40,4 @@ The *multiplier* parameter scales the radius of the projection sphere defined in
 This computation can be carried out for arbitrary crystal symmetry.  The examples below are (from top left clockwise):
 Al3Hf (DO22 structure); GaAs (cubic); Zn (hexagonal); and Lizardite-1T (trigonal).
 
-![Example ISE master patterns](images/ISEmontage.jpeg)
+![Example ISE master patterns](images/ISEmontage.jpeg)\

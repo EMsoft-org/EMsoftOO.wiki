@@ -4,7 +4,7 @@ Most of the EMsoft programs are executed from the command line. This typically r
 Alternatively, one could use the Visual Studio Code program, available for all OS platforms; this program provides an easy to use editing interface, with a display of folders and files, as well as a shell command execution window.  The program is available from [this site](https://code.visualstudio.com).  
 
 After installing the program, click on the Files icon at the top left to open a Folder navigation pane, and also select the Terminal option from the View menu.  Your interface will then look similar to this:
-![VScode interface screen grab](images/VSCode.jpeg)
+![VScode interface screen grab](images/VSCode.jpeg)\
 
 You can edit the name list files in the top right window, execute commands at bottom right, and manage your folder structure on the left.  There are many additional options available and we suggest that you look around and customize your interface as needed.
 

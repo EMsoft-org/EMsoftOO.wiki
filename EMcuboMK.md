@@ -30,4 +30,4 @@ angle, sampled, theoretical
 ```
 and the plot looks like this (solid line = theory, + symbols = determined by cubochoric sampling).
 
-![MacKenzie plots based on cubochoric sampling (+) and theory (solid line)](images/MKplot.jpeg)
+![MacKenzie plots based on cubochoric sampling (+) and theory (solid line)](images/MKplot.jpeg)\

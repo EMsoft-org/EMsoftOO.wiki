@@ -51,9 +51,9 @@ The **EMMCGPU** program creates an HDF5-formatted output file that contains the 
 
 As an example, here are the Monte Carlo output profiles for the 19 kV energy bin, displayed as a square Lambert projection and the corresponding stereographic projection.
 
-![19 keV Monte Carlo distribution in square Lambert projection](images/19kV-Lambert.jpeg)
+![19 keV Monte Carlo distribution in square Lambert projection](images/19kV-Lambert.jpeg)\
 
-![19 keV Monte Carlo distribution in stereographic projection](images/19kV-SP.jpeg)
+![19 keV Monte Carlo distribution in stereographic projection](images/19kV-SP.jpeg)\
 
 
 ### EBSD Master Pattern Computation
@@ -96,9 +96,9 @@ The *Execution time [s]* entry lists the total time of all threads added togethe
 
 Below is an example master pattern for energy bin 19 keV in both the square Lambert projection (equal area) and a stereographic projection (equal angle).
 
-![19 keV master pattern in square Lambert projection](images/19kV-MP-Lambert.jpeg)
+![19 keV master pattern in square Lambert projection](images/19kV-MP-Lambert.jpeg)\
 
-![19 keV master pattern in stereographic projection](images/19kV-MP-SP.jpeg)
+![19 keV master pattern in stereographic projection](images/19kV-MP-SP.jpeg)\
 
 ### EBSD Pattern Simulation
 Now that we have a completed master file, we can compute individual EBSD patterns or sets of patterns for a given detector geometry and orientation set. To get the template parameter file, execute the following command:
@@ -188,7 +188,7 @@ The program will list information about how the pattern simulation is split up o
 
 The two patterns for the above detector parameter set and Euler orientation triplets are as follows:
 
-![EBSD pattern for (0,0,0)](images/pattern1.jpeg)
+![EBSD pattern for (0,0,0)](images/pattern1.jpeg)\
 
-![EBSD pattern for (120,45,60)](images/pattern2.jpeg)
+![EBSD pattern for (120,45,60)](images/pattern2.jpeg)\
 

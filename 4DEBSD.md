@@ -31,7 +31,7 @@ Currently, there are three options for the virtual detector:
 
 The three detectors are shown in the figure below for *VDsize=13*, *VDSD=2.5* and *VDHannAlpha=0.5*.
 
-![Illustration of the three available detector types](images/detectors.jpeg)
+![Illustration of the three available detector types](images/detectors.jpeg)\
 
 ## 3. Name list file
 As with most EMsoftOO programs, the input parameters of this program are organized as a name list and a template name list file can be generated using the standard -t command line flag:
@@ -176,7 +176,7 @@ A stationary virtual detector is a detector that is located in the same pixel po
 
 The figure below shows two different images generated using the *VDreference='EBSP'* option for *(VDlocx, VDlocy)=(7,28)* (left) and *(40,20)* (right).  Note that every single EBSP has these locations so that there are no undefined pixels (as opposed to the situation in the next example).
 
-![Ni stationary virtual detector images](images/Ni-VD1.jpeg)
+![Ni stationary virtual detector images](images/Ni-VD1.jpeg)\
 
 
 ### 5.2 Orientation-adaptive virtual detector
@@ -184,7 +184,7 @@ An orientation-adaptive virtual detector is a detector that is located at a part
 
 The example below shows the general process.  First, select a location in the IPF map (IPF-Z map in this case); we picked the location indicated with the red square in the center-top purple grain, i.e., *(EBSPlocx,EBSPlocy)=(86,15)* from the top left corner. Then pick a location in the master pattern (top left image); we picked the point indicated by the red square, *(VDlocx, VDlocy)=(7,30)* with respect to the center of the master pattern, and the program filled in the equivalent locations.  Running the program then generates the diffraction pattern on the top right with superimposed equivalent virtual detedctor locations (the larger square is the one closest to the center of the diffraction pattern), as well as the virtual detector image in the lower left.  Note that those grains for which the virtual detector is too far from the center of the pattern (for *radiuscutoff=28* pixels) are black.
 
-![Ni orientation-adaptive virtual detector image](images/Ni-VD2.jpeg)
+![Ni orientation-adaptive virtual detector image](images/Ni-VD2.jpeg)\
 
 
 ### 5.3 2D array of stationary virtual detectors 
@@ -192,4 +192,4 @@ This mode requires that the *VDtype* parameter be set to *Array*; the *VDstep* p
 
 The example below for the Ni data set shows the virtual detector array for *VDstep=8* and *VDsize=7* (Hann window used to compute the *convolvedpatternfile*). Since the original IPF map has dimensions 186x151, and 60/8=7 (integer division) so the virtual detector array image has dimensions 1302x1057. 
 
-![Ni array of stationary virtual detectors image](images/Ni-VD3.jpeg)
+![Ni array of stationary virtual detectors image](images/Ni-VD3.jpeg)\

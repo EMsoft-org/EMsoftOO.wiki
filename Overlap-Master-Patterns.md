@@ -93,7 +93,7 @@ newpgnum = 2,
 ```
 This assumes that the alpha and beta Ti master patterns have already been computed; the output file contains the merged master pattern for a 50-50% mixture of alpha and beta phases, with the beta phase in the standard orientation and the alpha phase rotated by the Burgers OR rotation matrix.  An example overlap pattern would look like this:
 
-![8 kV overlap pattern](images/overlapalphaV01.jpeg)
+![8 kV overlap pattern](images/overlapalphaV01.jpeg)\
 
 Note that some of the bands are doubled up; the true symmetry of this pattern is monoclinic, with point group 5, but in the example above the symmetry is set to the lower order triclinic group bar-1.  The monoclinic two-fold rotation axis lies along the diagonal from lower left to upper right, in the plane of the stereographic projection.
 

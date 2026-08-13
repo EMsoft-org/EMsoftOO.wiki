@@ -18,4 +18,4 @@ ReadDataHDF: There is no Source data set in this structure file
   Enter maximum indices (h,k,l) : 2,2,2
 ```
 
-![Stereographic projection of SrTiO3 plane normals with [111] zone axis](images/EMstereo.jpeg)
+![Stereographic projection of SrTiO3 plane normals with [111] zone axis](images/EMstereo.jpeg)\

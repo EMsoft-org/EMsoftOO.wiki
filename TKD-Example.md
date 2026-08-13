@@ -71,7 +71,7 @@ Total execution time [s] =                  212
 ```
 Note that the electron yield in this case is very high, since the majority of electrons make it through the entire foil.  The distribution of the 29.5-30 kV electrons is shown in the following stereographic projection:
 
-![30 keV Monte Carlo distribution stereographic projection](images/SrTiO3-TKD-30kV.jpeg)
+![30 keV Monte Carlo distribution stereographic projection](images/SrTiO3-TKD-30kV.jpeg)\
 
 ### TKD Master Pattern Computation
 
@@ -82,7 +82,7 @@ EMTKDmaster -t
 ```
 rename the files with the *.nml* extension, and edit the contents; the default values are reasonable, and you can use as many threads as you have available.  For the *energyfile* parameter, you should use the name of the Monte Carlo output file, i.e., *datapath/SrTiO3-master-30kV.h5*. You should also rename the *BetheParameters.template* file to *BetheParameters.nml*. Upon executing the program you should see the following output:
 
-![30 keV Master Pattern stereographic projection](images/SrTiO3-TKD-SP.jpeg)
+![30 keV Master Pattern stereographic projection](images/SrTiO3-TKD-SP.jpeg)\
 
 ### TKD Pattern Computation
 Generate the template files:
@@ -150,4 +150,4 @@ eu
 ```
 and the result of running the *EMTKD* program is an HDF5 file with a single pattern in the TKDpatterns array:
 
-![30 keV TKD Pattern](images/SrTiO3-TKDpattern.jpeg)
+![30 keV TKD Pattern](images/SrTiO3-TKDpattern.jpeg)\

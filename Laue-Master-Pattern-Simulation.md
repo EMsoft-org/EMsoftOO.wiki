@@ -42,5 +42,5 @@ Most of the parameters are easily interpreted.  The forward model employs the vo
  /
 ```
 
-![Laue master pattern for garnet](images/Lauemaster.jpeg)
+![Laue master pattern for garnet](images/Lauemaster.jpeg)\
 

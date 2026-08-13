@@ -61,6 +61,6 @@ Enter *0.0,0.0* if you don't want to have any beam tilt.  Information follows on
 
 Then you can look at the PostScript output file with any program that can read this file type.  The result will look like this:
 
-![Output of the EMHOLZ program for [111] Al at 200 kV](images/EMHOLZ.jpeg)
+![Output of the EMHOLZ program for [111] Al at 200 kV](images/EMHOLZ.jpeg)\
 
 Please refer to section 3.9.5 in the "Introduction to Conventional Transmission Electron Microscopy" textbook (M. De Graef, Cambridge University Press, 2003) for detailed information on HOLZ patterns and the various quantities of importance.

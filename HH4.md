@@ -162,9 +162,9 @@ Consider two basic examples: a perfect [110]/2 dislocation in fcc Al, and a pair
 ```
 The result of this simulation is shown below for the three diffraction conditions, brigh field images on the left, dark field on the right for w = -0.5, 0.0, and 0.5 from top to bottom.
 
-![BF/DF pairs for perfect dislocation in Al](images/Al001.jpeg)
-![BF/DF pairs for perfect dislocation in Al](images/Al002.jpeg)
-![BF/DF pairs for perfect dislocation in Al](images/Al003.jpeg)
+![BF/DF pairs for perfect dislocation in Al](images/Al001.jpeg)\
+![BF/DF pairs for perfect dislocation in Al](images/Al002.jpeg)\
+![BF/DF pairs for perfect dislocation in Al](images/Al003.jpeg)\
 
 The second example has the following input file:
 
@@ -223,9 +223,9 @@ The second example has the following input file:
 ```
 The results of this simulation are shown below for the five diffraction conditions, bright field images on the left, dark field on the right for w = -0.5, -0.25, 0.0, 0.25 and 0.5 from top to bottom.
 
-![BF/DF pairs for stacking fault in Cu](images/Cu001.jpeg)
-![BF/DF pairs for stacking fault in Cu](images/Cu002.jpeg)
-![BF/DF pairs for stacking fault in Cu](images/Cu003.jpeg)
-![BF/DF pairs for stacking fault in Cu](images/Cu004.jpeg)
-![BF/DF pairs for stacking fault in Cu](images/Cu005.jpeg)
+![BF/DF pairs for stacking fault in Cu](images/Cu001.jpeg)\
+![BF/DF pairs for stacking fault in Cu](images/Cu002.jpeg)\
+![BF/DF pairs for stacking fault in Cu](images/Cu003.jpeg)\
+![BF/DF pairs for stacking fault in Cu](images/Cu004.jpeg)\
+![BF/DF pairs for stacking fault in Cu](images/Cu005.jpeg)\
 

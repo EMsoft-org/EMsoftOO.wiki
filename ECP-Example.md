@@ -61,7 +61,7 @@ The **EMMCGPU** program creates an HDF5-formatted output file that contains the 
 
 As an example, here are the Monte Carlo output profiles for the top kV energy bin, displayed as a square Lambert projection.
 
-![Square Lambert projection of the ECP Monte Carlo intensity profile](images/Ni-ECP-Lambert.jpeg)
+![Square Lambert projection of the ECP Monte Carlo intensity profile](images/Ni-ECP-Lambert.jpeg)\
 
 ### ECP Master Pattern Computation
 Generate the template files:
@@ -89,8 +89,8 @@ Setting number of threads to      12
 ```
 Below is an example master pattern in both the square Lambert projection (equal area) and a stereographic projection (equal angle).
 
-![Square Lambert projection of the Nickel ECP master pattern](images/Ni-mLPNH.jpeg)
+![Square Lambert projection of the Nickel ECP master pattern](images/Ni-mLPNH.jpeg)\
 
-![Stereographic projection of the Nickel ECP master pattern](images/Ni-masterSPNH.jpeg)
+![Stereographic projection of the Nickel ECP master pattern](images/Ni-masterSPNH.jpeg)\
 
 
